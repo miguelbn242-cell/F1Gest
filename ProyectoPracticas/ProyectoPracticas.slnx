@@ -1,1 +1,11 @@
-<Solution />
+<Solution>
+  <Folder Name="/Library/">
+    <Project Path="ClassLibrary/ClassLibrary.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <File Path="Class1.cs" />
+  </Folder>
+  <Folder Name="/Testing/">
+    <File Path="Class2.cs" />
+  </Folder>
+</Solution>
