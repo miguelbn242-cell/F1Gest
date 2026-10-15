@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/Library/">
-    <Project Path="ClassLibrary/ClassLibrary.csproj" />
+    <Project Path="ClassLibrary/ClassLibrary.csproj" Id="7e55cff0-efe5-4170-9c88-4f62264a4db4" />
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class1.cs" />
