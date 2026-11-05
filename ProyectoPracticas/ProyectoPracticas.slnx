@@ -8,4 +8,7 @@
   <Folder Name="/Testing/">
     <File Path="Class2.cs" />
   </Folder>
+  <Folder Name="/Testing/Lab1/">
+    <Project Path="HelloWorldApp/HelloWorldApp.csproj" Id="d19bab76-6eea-4351-8baf-fa9dcc68cc9b" />
+  </Folder>
 </Solution>
