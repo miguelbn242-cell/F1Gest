@@ -8,5 +8,34 @@ namespace F1Gest.Entities
 {
     public partial class Driver
     {
+        public string Name
+        {
+            get;
+            set;
+        }
+
+        public string Code
+        {
+            get;
+            set;
+        }
+
+        public string Nationality
+        {
+            get;
+            set;
+        }
+
+        public int Number
+        {
+            get;
+            set;
+        }
+
+        public virtual ICollection<Contract> Contracts
+        {
+            get;
+            set;
+        }
     }
 }
