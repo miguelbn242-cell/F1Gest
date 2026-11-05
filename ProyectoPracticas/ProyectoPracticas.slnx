@@ -8,6 +8,7 @@
   <Folder Name="/Testing/">
     <File Path="Class2.cs" />
     <Project Path="F1GestObjectDesignTest/F1GestObjectDesignTest.csproj" Id="bbe806a5-5479-45b0-9844-2921b7625f59" />
+    <Project Path="F1GestPersistenceTests/F1GestPersistenceTests.csproj" Id="1a2e4f3d-9b7c-4e2a-8f1d-6c5b3a9e2d40" />
   </Folder>
   <Folder Name="/Testing/Lab1/">
     <Project Path="HelloWorldApp/HelloWorldApp.csproj" Id="d19bab76-6eea-4351-8baf-fa9dcc68cc9b" />
