@@ -79,6 +79,10 @@
     <Compile Include="Persistence\Entities\ResultStatus.cs" />
     <Compile Include="Persistence\Entities\Team.cs" />
     <Compile Include="Persistence\Entities\UnderInvestigation.cs" />
+    <Compile Include="Persistence\EntityFrameWorkImp\DBContextISW.cs" />
+    <Compile Include="Persistence\EntityFrameWorkImp\EntityFrameWorkDAL.cs" />
+    <Compile Include="Persistence\EntityFrameWorkImp\F1GestDbContext.cs" />
+    <Compile Include="Persistence\EntityFrameWorkImp\IDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

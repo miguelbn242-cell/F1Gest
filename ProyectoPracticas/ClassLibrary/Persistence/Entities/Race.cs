@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ namespace F1Gest.Entities
 {
     public partial class Race
     {
+        [Key]
         public int Id
         {
             get;
@@ -25,13 +27,13 @@ namespace F1Gest.Entities
             get;
             set;
         }
-
+        [Required]
         public virtual F1Championship Championship
         {
             get;
             set;
         }
-
+        [Required]
         public virtual Circuit Circuit
         {
             get;
