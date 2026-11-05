@@ -23,6 +23,11 @@ namespace F1Gest.Entities
 
             // Relaciones a 1
             this.Race = race;
+
+        }
+        public void AddParticipant(Participation aParticipation)
+        {
+            InvolvedParticipants.Add(aParticipation);
         }
     }
 }
