@@ -216,13 +216,39 @@ namespace F1Gest.Services
             return dal.GetAll<Participation>().Where(d => d.Race == race);
         }
 
-        public IEnumerable<Participation> GetPossibleParticipations(Race race) 
+        public Boolean ContractOnDateFor(Contract contract,Race race)
+        {
+            if(contract == null || race == null)
+                return false;
+            if (contract.EndContract.Date < race.Date.Date || contract.Start.Date > race.Date.Date)
+                return false;
+            return true;    
+        }
+
+        public IEnumerable<Participation> GetPossibleParticipations(Race race)
         {
             if (race == null)
                 return Enumerable.Empty<Participation>();
 
+            List<Participation> currentParticipations = GetParticipations(race).ToList();
 
-            return ; ///AQUI!!!
+            return dal.GetAll<Contract>()
+                .Where(c =>
+                    c != null &&
+                    c.Driver != null &&
+                    c.Team != null &&
+                    ContractOnDateFor(c, race) &&
+                    !currentParticipations.Any(p =>
+                        p.Contract.Driver != null &&
+                        p.Contract.Driver.Code == c.Driver.Code) &&
+                    currentParticipations.Count(p =>
+                        p.Contract.Team != null &&
+                        p.Contract.Team.Name == c.Team.Name) < 2)
+                .Select(c => new Participation
+                {
+                    Contract = c,
+                    Race = race
+                });
         }
         public void AddParticipation (Participation participation)
         {
