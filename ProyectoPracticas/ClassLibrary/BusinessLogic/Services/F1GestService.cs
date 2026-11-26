@@ -220,14 +220,17 @@ namespace F1Gest.Services
         {
             if (race == null)
                 return Enumerable.Empty<Participation>();
-            
 
-            return dal.GetAll<Participation>().Where(d => d.Race !=race && d.t );  ///AQUI!!!
+
+            return ; ///AQUI!!!
         }
-        public void AddParticipation (Driver driver, Race race)
+        public void AddParticipation (Participation participation)
         {
+            if (participation == null)
+                throw new ArgumentNullException("Contract Doesn`t exist");
 
-
+            dal.Insert<Participation>(participation);
+            dal.Commit();
 
         }
 
