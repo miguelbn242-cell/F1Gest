@@ -212,8 +212,8 @@ namespace F1Gest.Services
         {
             if (race == null)
                 return Enumerable.Empty<Participation>();
-            
-            return dal.GetAll<Participation>().Where(d => d.Race == race);
+
+            return dal.GetAll<Participation>().Where(d => d.Race != null && d.Race == race);
         }
 
         public Boolean ContractOnDateFor(Contract contract,Race race)
@@ -250,13 +250,36 @@ namespace F1Gest.Services
                     Race = race
                 });
         }
-        public void AddParticipation (Participation participation)
+        public void AddParticipation(Participation participation)
         {
             if (participation == null)
-                throw new ArgumentNullException("Contract Doesn`t exist");
+                throw new ServiceException("Participation Doesn`t exist");
+            if (participation.Race == null)
+                throw new ServiceException("Race Doesn`t exist");
+            if (participation.Contract == null)
+                throw new ServiceException("contract Doesn`t exist");
+            if (participation.Race.Date.Date < DateTime.Today)
+                throw new ServiceException("Cannot add a participation to a past race.");
 
-            dal.Insert<Participation>(participation);
-            dal.Commit();
+            List<Participation> possibleParticipations = GetPossibleParticipations(participation.Race).ToList();
+
+            bool isPossible = possibleParticipations.Any(p =>
+                 p.Contract != null &&
+                 p.Contract.Team != null &&
+                 p.Contract.Driver != null &&
+                 participation.Contract != null &&
+                 participation.Contract.Team != null &&
+                 participation.Contract.Driver != null &&   
+                 p.Contract.Driver.Code == participation.Contract.Driver.Code &&
+                 p.Contract.Team.Name == participation.Contract.Team.Name);
+                
+            if (isPossible)
+            {
+                dal.Insert<Participation>(participation);
+                dal.Commit();
+            }
+            else
+                throw new ServiceException("this participation is invalid for this race");
 
         }
 
