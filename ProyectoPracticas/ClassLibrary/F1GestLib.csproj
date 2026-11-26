@@ -62,6 +62,9 @@
     <Compile Include="BusinessLogic\Entities\Penalty.cs" />
     <Compile Include="BusinessLogic\Entities\Race.cs" />
     <Compile Include="BusinessLogic\Entities\Team.cs" />
+    <Compile Include="BusinessLogic\Services\F1GestService.cs" />
+    <Compile Include="BusinessLogic\Services\IF1GestService.cs" />
+    <Compile Include="BusinessLogic\Services\ServiceException.cs" />
     <Compile Include="Persistence\Class1.cs" />
     <Compile Include="Persistence\Entities\Circuit.cs" />
     <Compile Include="Persistence\Entities\Contract.cs" />
@@ -89,6 +92,7 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
