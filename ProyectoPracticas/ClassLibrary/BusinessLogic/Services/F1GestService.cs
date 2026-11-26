@@ -145,6 +145,8 @@ namespace F1Gest.Services
 
         public void AddDriver(Driver driver)
         {
+            if (driver == null)
+                throw new ServiceException("Driver can't be null.");
 
             if (dal.GetById<Driver>(driver.Code) == null)
             {
@@ -177,19 +179,14 @@ namespace F1Gest.Services
             if (contract == null)
                 throw new ServiceException("Contract can't be null.");
 
-            if (contract.Driver == null || dal.GetById<Driver>(contract.Driver.Code) == null)
+            if (contract.Driver ==   null || dal.GetById<Driver>(contract.Driver.Code) == null)
                 throw new ServiceException("The driver doesn't exist.");
 
-            if (contract.Team == null)
+            if (contract.Team == null || dal.GetById<Team>(contract.Team.Name) == null)
                 throw new ServiceException("This team doesn't exist.");
 
-
-            bool teamExists = GetTeams().Any(d => d.Name == contract.Team.Name);
             bool isAvailable = GetDriversDisp().Any(d => d.Code == contract.Driver.Code);
 
-            if (!teamExists)
-                throw new ServiceException("This team doesn't exist.");
-                       
             if (!isAvailable)
                 throw new ServiceException("The driver is not available.");
 
@@ -283,6 +280,36 @@ namespace F1Gest.Services
 
         }
 
-            
+        public void RemoveParticipation(Participation participation)
+        {
+            if (participation == null)
+                throw new ServiceException("Participation doesn't exist.");
+            if (participation.Race == null)
+                throw new ServiceException("Race doesn't exist.");
+            if (participation.Contract == null)
+                throw new ServiceException("Contract doesn't exist.");
+            if (participation.Contract.Driver == null)
+                throw new ServiceException("Driver doesn't exist.");
+            if (participation.Race.Date.Date < DateTime.Today)
+                throw new ServiceException("Cannot eliminate a participation to a past race.");
+
+            List<Participation> currentParticipations = GetParticipations(participation.Race).ToList();
+
+            Participation existing = currentParticipations.FirstOrDefault(d =>
+                d.Contract != null &&
+                d.Race != null &&
+                d.Contract.Driver != null &&
+                d.Contract.Driver.Code == participation.Contract.Driver.Code);
+
+            if (existing != null)
+            {
+                dal.Delete<Participation>(existing);
+                dal.Commit();
+            }
+            else
+                throw new ServiceException("Participation couldn't be erased.");
+        }
+
+
     }
 }
