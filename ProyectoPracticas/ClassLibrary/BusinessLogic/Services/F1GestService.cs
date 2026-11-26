@@ -202,7 +202,7 @@ namespace F1Gest.Services
 
             DateTime today = DateTime.Today;
 
-            return dal.GetAll<Race>().Where(d => d.Date>=today);
+            return dal.GetAll<Race>().Where(d => d.Date.Date>=today);
         }
 
         public IEnumerable<Participation> GetParticipations(Race race)
@@ -236,9 +236,11 @@ namespace F1Gest.Services
                     c.Team != null &&
                     ContractOnDateFor(c, race) &&
                     !currentParticipations.Any(p =>
+                        p.Contract != null &&
                         p.Contract.Driver != null &&
                         p.Contract.Driver.Code == c.Driver.Code) &&
                     currentParticipations.Count(p =>
+                        p.Contract != null &&
                         p.Contract.Team != null &&
                         p.Contract.Team.Name == c.Team.Name) < 2)
                 .Select(c => new Participation
@@ -309,6 +311,10 @@ namespace F1Gest.Services
             else
                 throw new ServiceException("Participation couldn't be erased.");
         }
+
+
+
+
 
 
     }
