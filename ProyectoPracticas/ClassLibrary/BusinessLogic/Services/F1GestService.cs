@@ -200,6 +200,36 @@ namespace F1Gest.Services
             dal.Commit();
         }
 
+        public IEnumerable<Race> GetPendingRace()
+        {
+
+            DateTime today = DateTime.Today;
+
+            return dal.GetAll<Race>().Where(d => d.Date>=today);
+        }
+
+        public IEnumerable<Participation> GetParticipations(Race race)
+        {
+            if (race == null)
+                return Enumerable.Empty<Participation>();
+            
+            return dal.GetAll<Participation>().Where(d => d.Race == race);
+        }
+
+        public IEnumerable<Participation> GetPossibleParticipations(Race race) 
+        {
+            if (race == null)
+                return Enumerable.Empty<Participation>();
+            
+
+            return dal.GetAll<Participation>().Where(d => d.Race !=race && d.t );  ///AQUI!!!
+        }
+        public void AddParticipation (Driver driver, Race race)
+        {
+
+
+
+        }
 
             
     }
