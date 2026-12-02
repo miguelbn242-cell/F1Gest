@@ -451,6 +451,12 @@ namespace F1Gest.Services
             if (noted.Investigated == UnderInvestigation.None)
                 throw new ServiceException("Noted event must be under investigation.");
 
+            if (apply == PenaltyApplication.None || type == PenaltyType.NoFurtherAction)
+                throw new ServiceException("A valid penalty application and type must be provided.");
+
+            if (!getInvolvedParticipationsInvestigated(noted).Contains(participation))
+                throw new ServiceException("Participation is not involved in the investigated event.");
+
             bool alreadyPunished = dal.GetAll<Penalty>()
                 .Any(p => p != null && p.NotedEvent == noted);
 
@@ -462,8 +468,39 @@ namespace F1Gest.Services
             dal.Commit();
         }
 
+        public IEnumerable<Participation> getInvolvedParticipationsInvestigated(Noted noted)
+        {
+            if (noted == null)
+                throw new ServiceException("Noted can not be null.");
+
+            if (noted.Investigated == UnderInvestigation.None)
+                throw new ServiceException("Noted event must be under investigation.");
+
+            if (noted.InvolvedParticipants == null)
+                return Enumerable.Empty<Participation>();
+
+            return noted.InvolvedParticipants
+                .Where(p => p != null)
+                .ToList();
+        }
 
 
+        public IEnumerable<Penalty> getPenaltiesFromRace(Race race)
+        {
+            if (race == null)
+                throw new ServiceException("Race can not be null.");
+
+            return dal.GetAll<Penalty>()
+                .Where(p => p != null &&
+                            p.NotedEvent != null &&
+                            p.NotedEvent.Race != null &&
+                            p.NotedEvent.Race == race &&
+                            p.Participation != null &&
+                            p.Type != PenaltyType.NoFurtherAction &&
+                            p.Application != PenaltyApplication.None)
+                .OrderBy(p => p.NotedEvent.TimeStamp)
+                .ToList();
+        }
 
 
     }   
