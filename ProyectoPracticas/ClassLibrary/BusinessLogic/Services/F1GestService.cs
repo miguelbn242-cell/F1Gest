@@ -259,6 +259,7 @@ namespace F1Gest.Services
                 throw new ServiceException("contract Doesn`t exist");
             if (participation.Race.Date.Date < DateTime.Today)
                 throw new ServiceException("Cannot add a participation to a past race.");
+            
 
             List<Participation> possibleParticipations = GetPossibleParticipations(participation.Race).ToList();
 
@@ -296,7 +297,7 @@ namespace F1Gest.Services
                 throw new ServiceException("Cannot eliminate a participation to a past race.");
 
             List<Participation> currentParticipations = GetParticipations(participation.Race).ToList();
-
+                
             Participation existing = currentParticipations.FirstOrDefault(d =>
                 d.Contract != null &&
                 d.Race != null &&
@@ -313,9 +314,157 @@ namespace F1Gest.Services
         }
 
 
+        public IEnumerable<Race> GetAllRaces()
+        {
+            return dal.GetAll<Race>();
+        }
+
+        public void AddEvent(string description, int lap, DateTime timeStamp, Race race, IncidentType incidentType, IEnumerable<Participation> participantsList)
+        {
+
+            if (race == null) 
+                throw new ServiceException("Race doesn´t exists.");
+            if (string.IsNullOrEmpty(description))
+                throw new ServiceException("Description needed");
+            if (lap <= 0)
+                throw new ServiceException("Lap can not be negative or zero");
+
+            if (participantsList == null || !participantsList.Any(p => p != null))
+                throw new ServiceException("At least one participant must be involved.");
+
+            List < Participation > validParticipants = participantsList
+             .Where(p => p != null)
+             .GroupBy(p => p.Contract?.Driver?.Code)
+             .Select(g => g.First())    
+             .ToList();
+
+            List<Participation> raceParticipants = GetParticipations(race).ToList();
+
+            bool allInRace = validParticipants.All(d =>
+            d.Contract != null &&
+            d.Contract.Driver != null &&
+            d.Contract.Team != null &&
+            raceParticipants.Any(c =>
+            c.Contract != null &&
+            c.Contract.Driver != null &&
+            c.Contract.Team != null &&
+            c.Contract.Driver.Code == d.Contract.Driver.Code));
+
+            if (!allInRace)
+                throw new ServiceException("Every event participant must be a race participant");
+
+            Event newEvent;
+
+            if(incidentType == IncidentType.None)
+            {
+                 newEvent = new Event(description, lap, timeStamp, race);
+            }
+            else 
+            {
+                 newEvent  = new Noted(description, lap, timeStamp,incidentType, race);
+            }
+
+
+            foreach (Participation p in validParticipants)
+            {
+                newEvent.AddParticipant(p);
+            }
+
+            dal.Insert<Event>(newEvent);
+            dal.Commit();
+        }
+
+        public IEnumerable<Noted> getNotedFromRace(Race race)
+        {
+            if (race == null)
+                throw new ServiceException("race can not be null");
+
+            return dal.GetAll<Noted>().Where(n => n != null &&
+                                             n.Race != null &&
+                                             n.Investigated == UnderInvestigation.None &&
+                                             n.Race == race).OrderBy(n=> n.TimeStamp);
+        }
+
+
+        public void setUnderInvestigation(Noted notedEvent, UnderInvestigation state)
+        {
+            if (notedEvent == null) throw new ServiceException("Noted event can not be null");
+
+            if (state == UnderInvestigation.None)
+                throw new ServiceException("Investigation status must be specified.");
+
+            notedEvent.Investigated = state;
+            dal.Commit();
+
+
+        }
+        
+        // CU6
+        public IEnumerable<Noted> getNotedEventNotPunishedFromRace(Race race)
+        {
+            if(race == null) 
+                throw new ServiceException("race can not be null");
+            List<Penalty> penalties =dal.GetAll<Penalty>().Where(p=> p != null &&
+                                                     p.NotedEvent != null).ToList();
+
+            return dal.GetAll<Noted>().Where(n => n != null &&
+                                             n.Race != null &&
+                                             n.Race == race &&
+                                             n.Investigated != UnderInvestigation.None &&
+                                             !penalties.Any(p => p.NotedEvent == n))
+                                             .OrderBy(n=> n.TimeStamp);
+
+        }
+
+        public void setNotFurtherAction (Noted noted)
+        {
+            if (noted == null) throw new ServiceException("Noted can not be null");
+
+            if (noted.Investigated == UnderInvestigation.None)
+                throw new ServiceException("Noted event must be under investigation.");
+
+            List<Penalty> penalties = dal.GetAll<Penalty>().Where(p => p != null &&
+                                                     p.NotedEvent != null).ToList();
+
+
+            bool alreayPunished = penalties.Any(p => p != null &&
+                                                p.NotedEvent != null &&
+                                                p.NotedEvent == noted);
+            if (alreayPunished)
+            {
+                throw new ServiceException("Noted event has been already punished");
+            }
+
+            Penalty penalty = new Penalty(PenaltyApplication.None, PenaltyType.NoFurtherAction, noted, null);
+            dal.Insert(penalty);
+            dal.Commit();
+        }
+
+        public void setPenalty(Noted noted, PenaltyApplication apply, PenaltyType type, Participation participation)
+        {
+            if (noted == null)
+                throw new ServiceException("Noted can not be null.");
+
+            if (participation == null)
+                throw new ServiceException("Participation can not be null.");
+
+            if (noted.Investigated == UnderInvestigation.None)
+                throw new ServiceException("Noted event must be under investigation.");
+
+            bool alreadyPunished = dal.GetAll<Penalty>()
+                .Any(p => p != null && p.NotedEvent == noted);
+
+            if (alreadyPunished)
+                throw new ServiceException("Noted event has been already punished.");
+
+            Penalty penalty = new Penalty(apply, type, noted, participation);
+            dal.Insert(penalty);
+            dal.Commit();
+        }
 
 
 
 
-    }
+
+    }   
 }
