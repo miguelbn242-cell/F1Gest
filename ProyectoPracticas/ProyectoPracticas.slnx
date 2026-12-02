@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/Presentation/">
     <File Path="Class1.cs" />
+    <Project Path="F1GestGUI/F1GestGUI.csproj" Id="755e5a5f-9ab0-4724-b258-2b88d6fe1d1b" />
   </Folder>
   <Folder Name="/Testing/">
     <Project Path="DBTest/DBTest.csproj" Id="d05912a2-ea66-4b76-8099-d255c6049a95" />

@@ -1,0 +1,48 @@
+﻿using System;
+using System.Windows.Forms;
+using F1Gest.Services;
+
+namespace F1GestGUI
+{
+    public partial class Form1 : Form
+    {
+        private readonly IF1GestService service;
+
+        public Form1(IF1GestService service)
+        {
+            InitializeComponent();
+            this.service = service ?? throw new ArgumentNullException(nameof(service));
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            // Aquí puedes cargar datos iniciales si lo necesitas
+        }
+
+        private void btnInitDB_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult confirm = MessageBox.Show(
+                    "¿Deseas reinicializar los datos de la base de datos?",
+                    "Confirmar inicialización",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    service.DBInitialization();
+                    MessageBox.Show("Base de datos inicializada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (ServiceException ex)
+            {
+                MessageBox.Show(ex.Message, "Aviso del servicio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error inesperado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

@@ -164,7 +164,16 @@ namespace F1Gest.Services
         public IEnumerable<Driver> GetDriversDisp()
         {
             DateTime today = DateTime.Today;
-            return dal.GetAll<Driver>().Where(d => d.Contracts == null || !d.Contracts.Any(c => c.EndContract.Date >= today && c.Start.Date <= today));
+            var busyDriverCodes = dal.GetAll<Contract>()
+                .Where(c => c != null &&
+                            c.Driver != null &&
+                            c.Start.Date <= today &&
+                            c.EndContract.Date >= today)
+                .Select(c => c.Driver.Code)
+                .ToHashSet();
+
+            return dal.GetAll<Driver>()
+                .Where(d => d != null && !busyDriverCodes.Contains(d.Code));
         }
 
         public void AddContract(Contract contract)
@@ -189,6 +198,9 @@ namespace F1Gest.Services
 
             if (!isAvailable)
                 throw new ServiceException("The driver is not available.");
+
+            if (contract.EndContract.Date < contract.Start.Date)
+                throw new ServiceException("Contract end date cannot be earlier than start date.");
 
             if (contract.Start.Date > today || contract.EndContract.Date < today)
                 throw new ServiceException("Contract date must include today");
