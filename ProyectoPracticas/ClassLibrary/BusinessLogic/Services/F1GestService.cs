@@ -255,11 +255,7 @@ namespace F1Gest.Services
                         p.Contract != null &&
                         p.Contract.Team != null &&
                         p.Contract.Team.Name == c.Team.Name) < 2)
-                .Select(c => new Participation
-                {
-                    Contract = c,
-                    Race = race
-                });
+                .Select(c => new Participation(c,race));
         }
         public void AddParticipation(Participation participation)
         {
@@ -275,16 +271,14 @@ namespace F1Gest.Services
 
             List<Participation> possibleParticipations = GetPossibleParticipations(participation.Race).ToList();
 
+
+
             bool isPossible = possibleParticipations.Any(p =>
-                 p.Contract != null &&
-                 p.Contract.Team != null &&
-                 p.Contract.Driver != null &&
-                 participation.Contract != null &&
-                 participation.Contract.Team != null &&
-                 participation.Contract.Driver != null &&   
-                 p.Contract.Driver.Code == participation.Contract.Driver.Code &&
-                 p.Contract.Team.Name == participation.Contract.Team.Name);
-                
+                                                         p.Contract != null &&
+                                                         p.Contract.Id == participation.Contract.Id &&
+                                                         ContractOnDateFor(participation.Contract, participation.Race));
+
+
             if (isPossible)
             {
                 dal.Insert<Participation>(participation);
@@ -338,7 +332,7 @@ namespace F1Gest.Services
                 throw new ServiceException("Race doesn´t exists.");
             if (string.IsNullOrEmpty(description))
                 throw new ServiceException("Description needed");
-            if (lap <= 0)
+            if (lap < 0)
                 throw new ServiceException("Lap can not be negative or zero");
 
             if (participantsList == null || !participantsList.Any(p => p != null))
@@ -424,17 +418,17 @@ namespace F1Gest.Services
             return dal.GetAll<Noted>().Where(n => n != null &&
                                              n.Race != null &&
                                              n.Race == race &&
-                                             n.Investigated != UnderInvestigation.None &&
+                                             n.Investigated == UnderInvestigation.Yes &&
                                              !penalties.Any(p => p.NotedEvent == n))
                                              .OrderBy(n=> n.TimeStamp);
-
+                    
         }
 
         public void setNotFurtherAction (Noted noted)
         {
             if (noted == null) throw new ServiceException("Noted can not be null");
 
-            if (noted.Investigated == UnderInvestigation.None)
+            if (noted.Investigated != UnderInvestigation.Yes)
                 throw new ServiceException("Noted event must be under investigation.");
 
             
@@ -463,7 +457,7 @@ namespace F1Gest.Services
             if (participation == null)
                 throw new ServiceException("Participation can not be null.");
 
-            if (noted.Investigated == UnderInvestigation.None)
+            if (noted.Investigated != UnderInvestigation.Yes)
                 throw new ServiceException("Noted event must be under investigation.");
 
             if (apply == PenaltyApplication.None || type == PenaltyType.NoFurtherAction)
@@ -488,7 +482,7 @@ namespace F1Gest.Services
             if (noted == null)
                 throw new ServiceException("Noted can not be null.");
 
-            if (noted.Investigated == UnderInvestigation.None)
+            if (noted.Investigated != UnderInvestigation.Yes)
                 throw new ServiceException("Noted event must be under investigation.");
 
             if (noted.InvolvedParticipants == null)
