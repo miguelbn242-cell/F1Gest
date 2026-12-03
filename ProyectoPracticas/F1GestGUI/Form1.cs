@@ -44,5 +44,28 @@ namespace F1GestGUI
                 MessageBox.Show("Error inesperado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        
+
+   
+        private void cU4ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cU3ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guauQueEpicoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void holaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -416,6 +416,8 @@ namespace F1Gest.Services
         {
             if(race == null) 
                 throw new ServiceException("race can not be null");
+
+
             List<Penalty> penalties =dal.GetAll<Penalty>().Where(p=> p != null &&
                                                      p.NotedEvent != null).ToList();
 
@@ -435,6 +437,7 @@ namespace F1Gest.Services
             if (noted.Investigated == UnderInvestigation.None)
                 throw new ServiceException("Noted event must be under investigation.");
 
+            
             List<Penalty> penalties = dal.GetAll<Penalty>().Where(p => p != null &&
                                                      p.NotedEvent != null).ToList();
 
