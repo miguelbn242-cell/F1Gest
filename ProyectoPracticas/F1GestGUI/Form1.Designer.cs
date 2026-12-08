@@ -28,95 +28,88 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
-            this.holaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cU1ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cU2ToolStripMenuItem = new System.Windows.Forms.ToolStripSeparator();
-            this.cU3ToolStripMenuItem = new System.Windows.Forms.ToolStripSeparator();
-            this.cU4ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.menuStrip1.SuspendLayout();
+            this.btnOpenAddDriver = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
-            // menuStrip1
+            // btnOpenAddDriver
             // 
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.holaToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(914, 28);
-            this.menuStrip1.TabIndex = 0;
-            this.menuStrip1.Text = "menuStrip1";
+            this.btnOpenAddDriver.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnOpenAddDriver.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
+            this.btnOpenAddDriver.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOpenAddDriver.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
+            this.btnOpenAddDriver.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.btnOpenAddDriver.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.btnOpenAddDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOpenAddDriver.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenAddDriver.ForeColor = System.Drawing.Color.White;
+            this.btnOpenAddDriver.Location = new System.Drawing.Point(31, 354);
+            this.btnOpenAddDriver.Name = "btnOpenAddDriver";
+            this.btnOpenAddDriver.Size = new System.Drawing.Size(190, 38);
+            this.btnOpenAddDriver.TabIndex = 0;
+            this.btnOpenAddDriver.Text = "NUEVO PILOTO (CU1)";
+            this.btnOpenAddDriver.UseVisualStyleBackColor = false;
+            this.btnOpenAddDriver.Click += new System.EventHandler(this.btnOpenAddDriver_Click);
             // 
-            // holaToolStripMenuItem
+            // button1
             // 
-            this.holaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.cU1ToolStripMenuItem,
-            this.cU2ToolStripMenuItem,
-            this.cU3ToolStripMenuItem,
-            this.cU4ToolStripMenuItem,
-            this.toolStripSeparator1});
-            this.holaToolStripMenuItem.Name = "holaToolStripMenuItem";
-            this.holaToolStripMenuItem.Size = new System.Drawing.Size(52, 24);
-            this.holaToolStripMenuItem.Text = "hola";
-            this.holaToolStripMenuItem.Click += new System.EventHandler(this.holaToolStripMenuItem_Click);
+            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
+            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.Location = new System.Drawing.Point(362, 247);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(190, 38);
+            this.button1.TabIndex = 1;
+            this.button1.Text = "NUEVO CONTRATO (CU2)";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // cU1ToolStripMenuItem
+            // button2
             // 
-            this.cU1ToolStripMenuItem.Name = "cU1ToolStripMenuItem";
-            this.cU1ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.cU1ToolStripMenuItem.Text = "CU1";
-            // 
-            // cU2ToolStripMenuItem
-            // 
-            this.cU2ToolStripMenuItem.Name = "cU2ToolStripMenuItem";
-            this.cU2ToolStripMenuItem.Size = new System.Drawing.Size(221, 6);
-            // 
-            // cU3ToolStripMenuItem
-            // 
-            this.cU3ToolStripMenuItem.Name = "cU3ToolStripMenuItem";
-            this.cU3ToolStripMenuItem.Size = new System.Drawing.Size(221, 6);
-            this.cU3ToolStripMenuItem.Click += new System.EventHandler(this.cU3ToolStripMenuItem_Click);
-            // 
-            // cU4ToolStripMenuItem
-            // 
-            this.cU4ToolStripMenuItem.Name = "cU4ToolStripMenuItem";
-            this.cU4ToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.cU4ToolStripMenuItem.Text = "CU4";
-            this.cU4ToolStripMenuItem.Click += new System.EventHandler(this.cU4ToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(221, 6);
+            this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
+            this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
+            this.button2.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.ForeColor = System.Drawing.Color.White;
+            this.button2.Location = new System.Drawing.Point(402, 398);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(211, 38);
+            this.button2.TabIndex = 2;
+            this.button2.Text = "INSCRIBIR CORREDOR (CU3)";
+            this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(914, 533);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
+            this.Controls.Add(this.button2);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnOpenAddDriver);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
 
-        private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem holaToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem cU1ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem cU4ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ToolStripSeparator cU2ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator cU3ToolStripMenuItem;
+        private System.Windows.Forms.Button btnOpenAddDriver;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button2;
     }
 }
 

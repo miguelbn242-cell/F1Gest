@@ -17,6 +17,9 @@ namespace F1GestGUI
         private void Form1_Load(object sender, EventArgs e)
         {
             // Aquí puedes cargar datos iniciales si lo necesitas
+
+            this.BackgroundImage = Properties.Resources.fondo;
+            this.BackgroundImageLayout = ImageLayout.Stretch;
         }
 
         private void btnInitDB_Click(object sender, EventArgs e)
@@ -66,6 +69,37 @@ namespace F1GestGUI
         private void holaToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void holaToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnOpenAddDriver_Click(object sender, EventArgs e)
+        {
+            using (var frm = new FormAddDriver())
+            {
+                frm.Service = service;
+                frm.ShowDialog();
+            }
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using (var formHire = new FormHireDriver())
+            {
+                formHire.Service = service; // usa el mismo nombre de variable del servicio que tengas en NUEVO PILOTO
+                formHire.ShowDialog();
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            using (var frmPart = new FormManageParticipations())
+            {
+                frmPart.Service = service; // usa el mismo nombre de variable del servicio que tengas en NUEVO PILOTO
+                frmPart.ShowDialog();
+            }
         }
     }
 }

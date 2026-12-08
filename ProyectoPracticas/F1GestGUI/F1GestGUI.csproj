@@ -62,10 +62,37 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormHireDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormHireDriver.Designer.cs">
+      <DependentUpon>FormHireDriver.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormAddDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAddDriver.Designer.cs">
+      <DependentUpon>FormAddDriver.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManageParticipations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManageParticipations.Designer.cs">
+      <DependentUpon>FormManageParticipations.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAddDriver.resx">
+      <DependentUpon>FormAddDriver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormHireDriver.resx">
+      <DependentUpon>FormHireDriver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManageParticipations.resx">
+      <DependentUpon>FormManageParticipations.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -75,6 +102,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

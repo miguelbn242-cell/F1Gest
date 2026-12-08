@@ -145,6 +145,15 @@ namespace F1Gest.Services
 
         public void AddDriver(Driver driver)
         {
+            if (driver.Code == null)
+                throw new ServiceException("Driver's code can't be null.");
+            if (driver.Name == null)
+                throw new ServiceException("Driver's name can't be null.");
+            if (driver.Nationality == null)
+                throw new ServiceException("Driver's nationality can't be null.");
+            if (driver.Number == null)
+                throw new ServiceException("Driver's number can't be null.");
+
             if (driver == null)
                 throw new ServiceException("Driver can't be null.");
 
