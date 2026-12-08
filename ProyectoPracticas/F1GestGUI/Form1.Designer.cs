@@ -37,6 +37,7 @@
             // btnOpenAddDriver
             // 
             this.btnOpenAddDriver.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnOpenAddDriver.AutoSize = true;
             this.btnOpenAddDriver.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
             this.btnOpenAddDriver.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOpenAddDriver.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
@@ -47,7 +48,7 @@
             this.btnOpenAddDriver.ForeColor = System.Drawing.Color.White;
             this.btnOpenAddDriver.Location = new System.Drawing.Point(31, 354);
             this.btnOpenAddDriver.Name = "btnOpenAddDriver";
-            this.btnOpenAddDriver.Size = new System.Drawing.Size(247, 38);
+            this.btnOpenAddDriver.Size = new System.Drawing.Size(257, 38);
             this.btnOpenAddDriver.TabIndex = 0;
             this.btnOpenAddDriver.Text = "NUEVO PILOTO (CU1)";
             this.btnOpenAddDriver.UseVisualStyleBackColor = false;
@@ -56,6 +57,7 @@
             // button1
             // 
             this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button1.AutoSize = true;
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
             this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
@@ -66,7 +68,7 @@
             this.button1.ForeColor = System.Drawing.Color.White;
             this.button1.Location = new System.Drawing.Point(31, 398);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(247, 38);
+            this.button1.Size = new System.Drawing.Size(257, 38);
             this.button1.TabIndex = 1;
             this.button1.Text = "NUEVO CONTRATO (CU2)";
             this.button1.UseVisualStyleBackColor = false;
@@ -75,6 +77,7 @@
             // button2
             // 
             this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button2.AutoSize = true;
             this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
             this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
@@ -94,6 +97,7 @@
             // button3
             // 
             this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button3.AutoSize = true;
             this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
             this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
@@ -114,7 +118,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::F1GestGUI.Properties.Resources.fondo;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(914, 533);
             this.Controls.Add(this.button3);
@@ -125,6 +128,7 @@
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

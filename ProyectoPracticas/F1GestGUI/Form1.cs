@@ -88,7 +88,7 @@ namespace F1GestGUI
         {
             using (var formHire = new FormHireDriver())
             {
-                formHire.Service = service; // usa el mismo nombre de variable del servicio que tengas en NUEVO PILOTO
+                formHire.Service = service; 
                 formHire.ShowDialog();
             }
         }
@@ -97,7 +97,7 @@ namespace F1GestGUI
         {
             using (var frmPart = new FormManageParticipations())
             {
-                frmPart.Service = service; // usa el mismo nombre de variable del servicio que tengas en NUEVO PILOTO
+                frmPart.Service = service; 
                 frmPart.ShowDialog();
             }
         }

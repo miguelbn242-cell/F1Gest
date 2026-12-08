@@ -74,6 +74,12 @@
     <Compile Include="FormAddDriver.Designer.cs">
       <DependentUpon>FormAddDriver.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormmAddEvent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormmAddEvent.Designer.cs">
+      <DependentUpon>FormmAddEvent.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormManageParticipations.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -90,6 +96,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormHireDriver.resx">
       <DependentUpon>FormHireDriver.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormmAddEvent.resx">
+      <DependentUpon>FormmAddEvent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormManageParticipations.resx">
       <DependentUpon>FormManageParticipations.cs</DependentUpon>
