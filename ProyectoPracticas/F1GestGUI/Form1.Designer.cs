@@ -31,6 +31,7 @@
             this.btnOpenAddDriver = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
+            this.button3 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnOpenAddDriver
@@ -46,7 +47,7 @@
             this.btnOpenAddDriver.ForeColor = System.Drawing.Color.White;
             this.btnOpenAddDriver.Location = new System.Drawing.Point(31, 354);
             this.btnOpenAddDriver.Name = "btnOpenAddDriver";
-            this.btnOpenAddDriver.Size = new System.Drawing.Size(190, 38);
+            this.btnOpenAddDriver.Size = new System.Drawing.Size(247, 38);
             this.btnOpenAddDriver.TabIndex = 0;
             this.btnOpenAddDriver.Text = "NUEVO PILOTO (CU1)";
             this.btnOpenAddDriver.UseVisualStyleBackColor = false;
@@ -63,9 +64,9 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(362, 247);
+            this.button1.Location = new System.Drawing.Point(31, 398);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(190, 38);
+            this.button1.Size = new System.Drawing.Size(247, 38);
             this.button1.TabIndex = 1;
             this.button1.Text = "NUEVO CONTRATO (CU2)";
             this.button1.UseVisualStyleBackColor = false;
@@ -82,19 +83,41 @@
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(402, 398);
+            this.button2.Location = new System.Drawing.Point(332, 354);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(211, 38);
+            this.button2.Size = new System.Drawing.Size(257, 38);
             this.button2.TabIndex = 2;
             this.button2.Text = "INSCRIBIR CORREDOR (CU3)";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // button3
+            // 
+            this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
+            this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(6)))), ((int)(((byte)(0)))));
+            this.button3.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(4)))), ((int)(((byte)(0)))));
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button3.ForeColor = System.Drawing.Color.White;
+            this.button3.Location = new System.Drawing.Point(332, 398);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(257, 38);
+            this.button3.TabIndex = 3;
+            this.button3.Text = "AÑADIR EVENTO (CU4)";
+            this.button3.UseVisualStyleBackColor = false;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImage = global::F1GestGUI.Properties.Resources.fondo;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(914, 533);
+            this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.btnOpenAddDriver);
@@ -110,6 +133,7 @@
         private System.Windows.Forms.Button btnOpenAddDriver;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button3;
     }
 }
 

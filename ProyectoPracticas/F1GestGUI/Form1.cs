@@ -101,5 +101,13 @@ namespace F1GestGUI
                 frmPart.ShowDialog();
             }
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            using (var form = new FormAddEvent { Service = this.service })
+            {
+                form.ShowDialog(this);
+            }
+        }
     }
 }

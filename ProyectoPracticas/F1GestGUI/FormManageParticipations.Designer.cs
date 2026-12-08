@@ -40,7 +40,7 @@
             // 
             this.cmbRaces.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRaces.FormattingEnabled = true;
-            this.cmbRaces.Location = new System.Drawing.Point(190, 158);
+            this.cmbRaces.Location = new System.Drawing.Point(363, 75);
             this.cmbRaces.Name = "cmbRaces";
             this.cmbRaces.Size = new System.Drawing.Size(121, 24);
             this.cmbRaces.TabIndex = 0;
@@ -50,7 +50,7 @@
             // 
             this.lstAvailableParticipations.FormattingEnabled = true;
             this.lstAvailableParticipations.ItemHeight = 16;
-            this.lstAvailableParticipations.Location = new System.Drawing.Point(228, 258);
+            this.lstAvailableParticipations.Location = new System.Drawing.Point(225, 150);
             this.lstAvailableParticipations.Name = "lstAvailableParticipations";
             this.lstAvailableParticipations.Size = new System.Drawing.Size(120, 84);
             this.lstAvailableParticipations.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             // btnAddParticipation
             // 
-            this.btnAddParticipation.Location = new System.Drawing.Point(91, 211);
+            this.btnAddParticipation.Location = new System.Drawing.Point(435, 267);
             this.btnAddParticipation.Name = "btnAddParticipation";
             this.btnAddParticipation.Size = new System.Drawing.Size(75, 23);
             this.btnAddParticipation.TabIndex = 2;
@@ -70,7 +70,7 @@
             // 
             this.lstCurrentParticipations.FormattingEnabled = true;
             this.lstCurrentParticipations.ItemHeight = 16;
-            this.lstCurrentParticipations.Location = new System.Drawing.Point(340, 183);
+            this.lstCurrentParticipations.Location = new System.Drawing.Point(413, 150);
             this.lstCurrentParticipations.Name = "lstCurrentParticipations";
             this.lstCurrentParticipations.Size = new System.Drawing.Size(120, 84);
             this.lstCurrentParticipations.TabIndex = 3;
@@ -78,7 +78,7 @@
             // 
             // btnRemoveParticipation
             // 
-            this.btnRemoveParticipation.Location = new System.Drawing.Point(91, 244);
+            this.btnRemoveParticipation.Location = new System.Drawing.Point(234, 267);
             this.btnRemoveParticipation.Name = "btnRemoveParticipation";
             this.btnRemoveParticipation.Size = new System.Drawing.Size(75, 23);
             this.btnRemoveParticipation.TabIndex = 4;
@@ -88,7 +88,7 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(29, 287);
+            this.btnClose.Location = new System.Drawing.Point(435, 347);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(75, 23);
             this.btnClose.TabIndex = 5;
@@ -100,6 +100,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackgroundImage = global::F1GestGUI.Properties.Resources.fondoManageParticipation;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnRemoveParticipation);
