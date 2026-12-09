@@ -12,6 +12,8 @@ namespace F1Gest.Services
         {
         }
 
+
+
         public ServiceException(string message, Exception inner) : base(message, inner)
         {
         }
