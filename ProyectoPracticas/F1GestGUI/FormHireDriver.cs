@@ -71,14 +71,18 @@ namespace F1GestGUI
                 using (var formAdd = new FormAddDriver())
                 {
                     formAdd.Service = Service;
-                    formAdd.ShowDialog();
-                }
+                    formAdd.ShowDialog(this);
 
-                LoadAvailableDrivers();
+                    LoadAvailableDrivers(formAdd.CreatedDriverCode);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al abrir el alta de piloto: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Error al actualizar los pilotos: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 

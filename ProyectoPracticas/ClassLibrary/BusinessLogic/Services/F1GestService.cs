@@ -145,24 +145,33 @@ namespace F1Gest.Services
 
         public void AddDriver(Driver driver)
         {
-            if (driver.Code == null)
-                throw new ServiceException("Driver's code can't be null.");
-            if (driver.Name == null)
-                throw new ServiceException("Driver's name can't be null.");
-            if (driver.Nationality == null)
-                throw new ServiceException("Driver's nationality can't be null.");
-            if (driver.Number == null)
-                throw new ServiceException("Driver's number can't be null.");
-
             if (driver == null)
-                throw new ServiceException("Driver can't be null.");
+                throw new ServiceException("El piloto no puede ser nulo.");
 
-            if (dal.GetById<Driver>(driver.Code) == null)
-            {
-                dal.Insert<Driver>(driver);
-                dal.Commit();
-            }
-            else throw new ServiceException("Driver with Name " + driver.Code + " already exists");
+            if (string.IsNullOrWhiteSpace(driver.Code))
+                throw new ServiceException("Introduce el código del piloto.");
+
+            if (string.IsNullOrWhiteSpace(driver.Name))
+                throw new ServiceException("Introduce el nombre del piloto.");
+
+            if (string.IsNullOrWhiteSpace(driver.Nationality))
+                throw new ServiceException("Introduce la nacionalidad del piloto.");
+
+            // Mismo intervalo que ya permite vuestro formulario.
+            if (driver.Number < 1 || driver.Number > 99)
+                throw new ServiceException(
+                    "El número del piloto debe estar entre 1 y 99.");
+
+            driver.Code = driver.Code.Trim();
+            driver.Name = driver.Name.Trim();
+            driver.Nationality = driver.Nationality.Trim();
+
+            if (dal.GetById<Driver>(driver.Code) != null)
+                throw new ServiceException(
+                    "Ya existe un piloto con el código " + driver.Code + ".");
+
+            dal.Insert(driver);
+            dal.Commit();
         }
 
         public IEnumerable<Team> GetTeams()
@@ -214,6 +223,9 @@ namespace F1Gest.Services
             if (contract.Start.Date > today || contract.EndContract.Date < today)
                 throw new ServiceException("Contract date must include today");
 
+
+            if (!Enum.IsDefined(typeof(DriverRole), contract.Role))
+                throw new ServiceException("Selecciona un rol válido.");
             dal.Insert<Contract>(contract);
             dal.Commit();
         }
@@ -401,19 +413,23 @@ namespace F1Gest.Services
         }
 
 
-        public void setUnderInvestigation(Noted notedEvent, UnderInvestigation state)
+        public void setUnderInvestigation(
+        Noted notedEvent, UnderInvestigation state)
         {
-            if (notedEvent == null) throw new ServiceException("Noted event can not be null");
+            if (notedEvent == null)
+                throw new ServiceException("Selecciona un evento.");
 
-            if (state == UnderInvestigation.None)
-                throw new ServiceException("Investigation status must be specified.");
+            if (notedEvent.Investigated != UnderInvestigation.None)
+                throw new ServiceException("Este evento ya ha sido revisado.");
+
+            if (state != UnderInvestigation.Yes &&
+                state != UnderInvestigation.NotNecessary)
+                throw new ServiceException("Selecciona una decisión válida.");
 
             notedEvent.Investigated = state;
             dal.Commit();
-
-
         }
-        
+
         // CU6
         public IEnumerable<Noted> getNotedEventNotPunishedFromRace(Race race)
         {
@@ -453,7 +469,19 @@ namespace F1Gest.Services
                 throw new ServiceException("Noted event has been already punished");
             }
 
-            Penalty penalty = new Penalty(PenaltyApplication.None, PenaltyType.NoFurtherAction, noted, null);
+            Participation participant = noted.InvolvedParticipants
+         .OrderBy(p => p.Id)
+         .FirstOrDefault();
+
+            if (participant == null)
+                throw new ServiceException(
+                    "El evento no tiene participantes involucrados.");
+
+            Penalty penalty = new Penalty(
+                PenaltyApplication.None,
+                PenaltyType.NoFurtherAction,
+                noted,
+                participant);
             dal.Insert(penalty);
             dal.Commit();
         }

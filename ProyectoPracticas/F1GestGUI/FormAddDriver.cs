@@ -10,6 +10,8 @@ namespace F1GestGUI
     {
         public IF1GestService Service { get; set; }
 
+        public string CreatedDriverCode { get; private set; }
+
         public FormAddDriver()
         {
             InitializeComponent();
@@ -64,6 +66,7 @@ namespace F1GestGUI
 
                 Driver driver = new Driver(code, name, nationality, number);
                 Service.AddDriver(driver);
+                CreatedDriverCode = driver.Code;
 
                 MessageBox.Show(
                     "Piloto dado de alta correctamente.",

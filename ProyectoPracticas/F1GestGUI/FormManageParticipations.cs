@@ -36,7 +36,6 @@ namespace F1GestGUI
                 var pendingRaces = Service.GetPendingRace().ToList();
                 cmbRaces.DataSource = null;
                 cmbRaces.DataSource = pendingRaces;
-                cmbRaces.DisplayMember = "Name";
                 cmbRaces.SelectedIndex = -1;
 
                 RefreshParticipationLists();

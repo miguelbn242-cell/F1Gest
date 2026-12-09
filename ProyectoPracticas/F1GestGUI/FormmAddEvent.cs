@@ -173,7 +173,7 @@ namespace F1GestGUI
 
         private void WireEvents()
         {
-            this.Load += FormAddEvent_Load;
+          
             cmbRaces.SelectedIndexChanged += cmbRaces_SelectedIndexChanged;
             btnAddEvent.Click += btnAddEvent_Click;
             btnClose.Click += btnClose_Click;

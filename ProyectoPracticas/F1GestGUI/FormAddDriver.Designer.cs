@@ -53,7 +53,7 @@
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI Black", 15F, System.Drawing.FontStyle.Bold);
             this.lblTitle.Location = new System.Drawing.Point(24, 17);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(205, 35);
+            this.lblTitle.Size = new System.Drawing.Size(326, 54);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "NUEVO PILOTO";
             this.lblTitle.Click += new System.EventHandler(this.label1_Click);
@@ -65,7 +65,7 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
             this.label1.Location = new System.Drawing.Point(20, 25);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(68, 23);
+            this.label1.Size = new System.Drawing.Size(110, 38);
             this.label1.TabIndex = 1;
             this.label1.Text = "Código";
             this.label1.Click += new System.EventHandler(this.label1_Click_1);
@@ -79,8 +79,8 @@
             this.txtDriverCode.Location = new System.Drawing.Point(145, 22);
             this.txtDriverCode.MaxLength = 3;
             this.txtDriverCode.Name = "txtDriverCode";
-            this.txtDriverCode.Size = new System.Drawing.Size(205, 30);
-            this.txtDriverCode.TabIndex = 2;
+            this.txtDriverCode.Size = new System.Drawing.Size(205, 44);
+            this.txtDriverCode.TabIndex = 0;
             this.txtDriverCode.TextChanged += new System.EventHandler(this.txtDriverCode_TextChanged);
             // 
             // label2
@@ -90,7 +90,7 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
             this.label2.Location = new System.Drawing.Point(20, 72);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(76, 23);
+            this.label2.Size = new System.Drawing.Size(125, 38);
             this.label2.TabIndex = 3;
             this.label2.Text = "Nombre";
             this.label2.Click += new System.EventHandler(this.label2_Click_1);
@@ -102,8 +102,8 @@
             this.txtDriverName.ForeColor = System.Drawing.Color.DarkGray;
             this.txtDriverName.Location = new System.Drawing.Point(145, 69);
             this.txtDriverName.Name = "txtDriverName";
-            this.txtDriverName.Size = new System.Drawing.Size(205, 30);
-            this.txtDriverName.TabIndex = 4;
+            this.txtDriverName.Size = new System.Drawing.Size(205, 44);
+            this.txtDriverName.TabIndex = 1;
             this.txtDriverName.TextChanged += new System.EventHandler(this.txtDriverName_TextChanged);
             // 
             // btnAddDriver
@@ -117,7 +117,7 @@
             this.btnAddDriver.Location = new System.Drawing.Point(230, 318);
             this.btnAddDriver.Name = "btnAddDriver";
             this.btnAddDriver.Size = new System.Drawing.Size(170, 40);
-            this.btnAddDriver.TabIndex = 5;
+            this.btnAddDriver.TabIndex = 4;
             this.btnAddDriver.Text = "DAR DE ALTA";
             this.btnAddDriver.UseVisualStyleBackColor = false;
             this.btnAddDriver.Click += new System.EventHandler(this.btnAddDriver_Click);
@@ -129,7 +129,7 @@
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
             this.label4.Location = new System.Drawing.Point(20, 166);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(75, 23);
+            this.label4.Size = new System.Drawing.Size(125, 38);
             this.label4.TabIndex = 6;
             this.label4.Text = "Número";
             this.label4.Click += new System.EventHandler(this.label3_Click);
@@ -141,7 +141,7 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(210)))));
             this.label3.Location = new System.Drawing.Point(20, 119);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(115, 23);
+            this.label3.Size = new System.Drawing.Size(189, 38);
             this.label3.TabIndex = 7;
             this.label3.Text = "Nacionalidad";
             this.label3.Click += new System.EventHandler(this.label4_Click);
@@ -153,8 +153,8 @@
             this.txtNationality.ForeColor = System.Drawing.Color.DarkGray;
             this.txtNationality.Location = new System.Drawing.Point(145, 116);
             this.txtNationality.Name = "txtNationality";
-            this.txtNationality.Size = new System.Drawing.Size(205, 30);
-            this.txtNationality.TabIndex = 8;
+            this.txtNationality.Size = new System.Drawing.Size(205, 44);
+            this.txtNationality.TabIndex = 2;
             // 
             // nudNumber
             // 
@@ -173,8 +173,8 @@
             0,
             0});
             this.nudNumber.Name = "nudNumber";
-            this.nudNumber.Size = new System.Drawing.Size(120, 30);
-            this.nudNumber.TabIndex = 9;
+            this.nudNumber.Size = new System.Drawing.Size(120, 44);
+            this.nudNumber.TabIndex = 3;
             this.nudNumber.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.nudNumber.Value = new decimal(new int[] {
             1,
@@ -220,14 +220,14 @@
             this.CancelButton.Location = new System.Drawing.Point(45, 318);
             this.CancelButton.Name = "CancelButton";
             this.CancelButton.Size = new System.Drawing.Size(135, 38);
-            this.CancelButton.TabIndex = 12;
+            this.CancelButton.TabIndex = 5;
             this.CancelButton.Text = "CANCELAR";
             this.CancelButton.UseVisualStyleBackColor = false;
             this.CancelButton.Click += new System.EventHandler(this.CancelButton_Click);
             // 
             // FormAddDriver
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(15F, 37F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(24)))), ((int)(((byte)(28)))));
             this.BackgroundImage = global::F1GestGUI.Properties.Resources.fondoaddDriver;
