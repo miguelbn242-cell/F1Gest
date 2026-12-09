@@ -136,34 +136,6 @@ namespace F1GestGUI
             }
         }
 
-        
-
-   
-        private void cU4ToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cU3ToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void guauQueEpicoToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void holaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void holaToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnOpenAddDriver_Click(object sender, EventArgs e)
         {
             using (var frm = new FormAddDriver())

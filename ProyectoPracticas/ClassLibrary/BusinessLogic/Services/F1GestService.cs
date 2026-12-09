@@ -353,7 +353,7 @@ namespace F1Gest.Services
                 throw new ServiceException("Race doesn´t exists.");
             if (string.IsNullOrEmpty(description))
                 throw new ServiceException("Description needed");
-            if (lap < 0)
+            if (lap <= 0)
                 throw new ServiceException("Lap can not be negative or zero");
 
             if (participantsList == null || !participantsList.Any(p => p != null))
